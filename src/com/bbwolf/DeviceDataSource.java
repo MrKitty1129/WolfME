@@ -10,7 +10,10 @@ final class ResourceDataSource implements DataSource {
     ResourceDataSource(String base) { this.base = base; }
 
     public boolean has(String name) {
-        return getClass().getResourceAsStream(base + name) != null;
+    InputStream in = getClass().getResourceAsStream(base + name);
+    if (in == null) return false;
+    in.close();
+    return true;
     }
 
     public byte[] read(String name) throws IOException {
